@@ -302,6 +302,8 @@ struct NotchSettings: Codable, Equatable {
     var privateWhenMirroring = true
     /// Show what Claude is doing right now (editing a file, running a command…).
     var liveActivity = true
+    /// With nothing going on, shrink to the hardware notch (or disappear on screens without one).
+    var discreetWhenIdle = true
     var musicTab = true
     var calendarTab = true
     var shelfTab = true
@@ -320,6 +322,7 @@ struct NotchSettings: Codable, Equatable {
         screen = (try? c.decodeIfPresent(String.self, forKey: .screen)) ?? d.screen
         privateWhenMirroring = (try? c.decodeIfPresent(Bool.self, forKey: .privateWhenMirroring)) ?? d.privateWhenMirroring
         liveActivity = (try? c.decodeIfPresent(Bool.self, forKey: .liveActivity)) ?? d.liveActivity
+        discreetWhenIdle = (try? c.decodeIfPresent(Bool.self, forKey: .discreetWhenIdle)) ?? d.discreetWhenIdle
         musicTab = (try? c.decodeIfPresent(Bool.self, forKey: .musicTab)) ?? d.musicTab
         calendarTab = (try? c.decodeIfPresent(Bool.self, forKey: .calendarTab)) ?? d.calendarTab
         shelfTab = (try? c.decodeIfPresent(Bool.self, forKey: .shelfTab)) ?? d.shelfTab

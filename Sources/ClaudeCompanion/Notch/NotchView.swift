@@ -13,13 +13,14 @@ struct NotchRootView: View {
         VStack(spacing: 0) {
             ZStack(alignment: .top) {
                 UnevenRoundedRectangle(bottomLeadingRadius: layout.radius, bottomTrailingRadius: layout.radius, style: .continuous)
-                    .fill(Color.black)
+                    // Hidden on a screen without a notch: an invisible hover strip, nothing drawn.
+                    .fill(layout.kind == .hidden && !model.geometry.hasNotch ? Color.clear : Color.black)
                 content(layout)
                     .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
             }
             .frame(width: layout.width, height: layout.height)
             .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: layout.radius, bottomTrailingRadius: layout.radius, style: .continuous))
-            .shadow(color: .black.opacity(layout.kind == .idle ? 0 : 0.35), radius: 16, y: 8)
+            .shadow(color: .black.opacity(layout.kind == .idle || layout.kind == .hidden ? 0 : 0.35), radius: 16, y: 8)
             .onDrop(of: [.fileURL], isTargeted: nil) { providers in
                 for p in providers {
                     _ = p.loadObject(ofClass: URL.self) { url, _ in
@@ -39,6 +40,7 @@ struct NotchRootView: View {
     @ViewBuilder
     private func content(_ layout: NotchLayout) -> some View {
         switch layout.kind {
+        case .hidden: Color.clear.contentShape(Rectangle())
         case .idle: IdleContent()
         case .working: WorkingContent()
         case .alert: AlertContent()

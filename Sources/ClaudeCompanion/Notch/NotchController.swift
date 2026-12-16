@@ -52,7 +52,7 @@ struct NotchGeometry: Equatable {
 
 /// Size and shape of the black island for the current state.
 struct NotchLayout: Equatable {
-    enum Kind: Equatable { case idle, working, alert, alertCompact, expanded }
+    enum Kind: Equatable { case hidden, idle, working, alert, alertCompact, expanded }
     var kind: Kind
     var width: CGFloat
     var height: CGFloat
@@ -82,6 +82,11 @@ struct NotchLayout: Equatable {
         }
         if state.liveSessions.contains(where: { $0.mood == .working }) {
             return NotchLayout(kind: .working, width: base + 330, height: compactHeight, radius: 12)
+        }
+        // Nothing going on: blend into the hardware notch (a thin invisible hover strip without one).
+        if state.config.notch.discreetWhenIdle && state.mood != .needs {
+            // A hair narrower than the hardware notch so no sliver ever shows at its edges.
+            return NotchLayout(kind: .hidden, width: g.hasNotch ? base - 4 : 180, height: g.hasNotch ? g.height : 6, radius: g.hasNotch ? 10 : 0)
         }
         return NotchLayout(kind: .idle, width: base + (g.hasNotch ? 150 : 110), height: g.hasNotch ? g.height : g.height - 4, radius: g.hasNotch ? 10 : 12)
     }

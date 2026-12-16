@@ -806,6 +806,9 @@ private struct NotchPane: View {
                     Toggle(isOn: $state.config.notch.notificationsInNotch) {
                         RowLabel(title: "Show notifications in the notch", detail: "Instead of macOS banners. Sounds still play, and each one has a button to jump to the session.")
                     }
+                    Toggle(isOn: $state.config.notch.discreetWhenIdle) {
+                        RowLabel(title: "Discreet when nothing is happening", detail: "Shrinks into the notch (no Flick, no account) until Claude works, needs you or finishes. Hover still opens it.")
+                    }
                     Toggle(isOn: $state.config.notch.liveActivity) {
                         RowLabel(title: "Show what Claude is doing", detail: "“Editing parser.swift”, “Running npm test”… under the notch while it works.")
                     }
